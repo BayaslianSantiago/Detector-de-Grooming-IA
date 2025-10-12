@@ -24,7 +24,7 @@ El proyecto combina tecnologías de:
         from sklearn.naive_bayes import MultinomialNB
         import pandas as pd
 
-## Se importan las librerías principales:
+Se importan las librerías principales:
 - Streamlit: para construir la interfaz interactiva.
 - TfidfVectorizer: convierte los textos en vectores numéricos ponderados por frecuencia.
 - MultinomialNB: modelo probabilístico Naive Bayes para clasificación de texto.
@@ -37,3 +37,41 @@ El proyecto combina tecnologías de:
             page_icon="🛡️",
             layout="centered"
         )
+Define el título, ícono y disposición de la interfaz de Streamlit.
+Luego, se muestra el encabezado principal y una breve descripción del proyecto:
+
+        st.title("🛡️ Detector de Mensajes de Grooming")
+        st.caption("Analizá mensajes o conversaciones completas con Inteligencia Artificial...")
+
+# Entrenamiento del modelo
+
+        @st.cache_resource
+        def entrenar_modelo():
+            ...
+            return vectorizador, modelo
+
+Esta función se ejecuta una sola vez, gracias a @st.cache_resource.
+Dentro de ella:
+- Se definen mensajes de entrenamiento (unos sospechosos, otros normales).
+- Se crean sus etiquetas (“grooming” o “no grooming”).
+- Se vectorizan los textos con TF-IDF, que mide la relevancia de cada palabra.
+- Se entrena un modelo Naive Bayes Multinomial, ideal para clasificación de texto.
+Finalmente, devuelve el vectorizador y el modelo ya entrenados.
+
+#Carga del modelo
+
+        vec, model = entrenar_modelo()
+
+Ejecuta la función y guarda el vectorizador (vec) y el modelo (model) en memoria para que estén disponibles en toda la app.
+
+#  Selección del modo de análisis
+
+        opcion = st.radio(
+            "Seleccioná el modo de análisis:",
+            ["💬 Analizar un mensaje", "📂 Analizar una conversación completa"]
+        )
+        
+Permite al usuario elegir si quiere analizar un solo mensaje o una conversación entera.
+Esto define el flujo de la aplicación en las siguientes secciones.
+
+# Modo 1 — Análisis de un mensaje
