@@ -16,4 +16,7 @@ El proyecto combina tecnologías de:
 | 🧍‍♂️ **Recursos y ayuda**               | Enlaces a líneas de ayuda y guías oficiales del gobierno argentino.                            | Refuerzo educativo y ético.   |
 ----
 # Funcionamiento del codigo
-
+*Importar Librerias
+    <?php
+        echo "Hello world!";
+    ?>
