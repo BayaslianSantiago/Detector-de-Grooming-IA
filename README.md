@@ -87,7 +87,8 @@ Cuando el usuario elige “Analizar un mensaje”:
         probas = model.predict_proba(X_input)[0]
 
 Esto transforma el texto, lo clasifica y obtiene la probabilidad de grooming.
+
 5. Se muestra el resultado:
-   *Una barra de progreso con el nivel de riesgo.
-   *Un mensaje de advertencia 🚨 o de seguridad ✅ según el resultado.
+* Una barra de progreso con el nivel de riesgo.
+* Un mensaje de advertencia 🚨 o de seguridad ✅ según el resultado.
 6. Se incluyen recursos oficiales de ayuda, con enlaces a la Línea 102 y material del Ministerio.
