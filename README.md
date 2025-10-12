@@ -24,3 +24,8 @@ El proyecto combina tecnologías de:
         from sklearn.naive_bayes import MultinomialNB
         import pandas as pd
 
+## Se importan las librerías principales:
+- Streamlit: para construir la interfaz interactiva.
+- TfidfVectorizer: convierte los textos en vectores numéricos ponderados por frecuencia.
+- MultinomialNB: modelo probabilístico Naive Bayes para clasificación de texto.
+- Pandas: para manejar archivos y tablas de datos.
