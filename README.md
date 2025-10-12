@@ -29,3 +29,11 @@ El proyecto combina tecnologías de:
 - TfidfVectorizer: convierte los textos en vectores numéricos ponderados por frecuencia.
 - MultinomialNB: modelo probabilístico Naive Bayes para clasificación de texto.
 - Pandas: para manejar archivos y tablas de datos.
+  
+# Configuración general de la app
+
+        st.set_page_config(
+            page_title="Detector de Grooming con IA",
+            page_icon="🛡️",
+            layout="centered"
+        )
