@@ -130,3 +130,8 @@ Ejemplos que imitan comportamientos sospechosos:
 * Buscan establecer confianza o secreto.
 * Sugieren contactos fuera de la app, encuentros, o temas sexuales.
 * Se disfrazan de amistad o afecto pero con manipulación.
+
+### 2. 🟩 Mensajes “no grooming”
+Ejemplos completamente normales:
+* Conversaciones de amistad, estudio, juegos, tareas o temas cotidianos.
+* Frases comunes sin intención sospechosa.
