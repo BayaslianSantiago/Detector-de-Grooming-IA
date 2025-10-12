@@ -135,3 +135,11 @@ Ejemplos que imitan comportamientos sospechosos:
 Ejemplos completamente normales:
 * Conversaciones de amistad, estudio, juegos, tareas o temas cotidianos.
 * Frases comunes sin intención sospechosa.
+
+# Reflexión Final
+
+Este sistema de detección de grooming con inteligencia artificial sirve como **herramienta de apoyo** para identificar posibles riesgos en mensajes y conversaciones, detectando *patrones lingüísticos* asociados a *comportamientos sospechosos*.
+
+Es importante destacar que **la IA no reemplaza la supervisión humana ni la intervención profesional**; su objetivo es actuar como un sistema de alerta temprana, facilitando que padres, educadores y organismos de protección infantil puedan detectar situaciones de riesgo de manera más rápida y eficiente.
+
+El uso responsable y ético de esta tecnología demuestra cómo la inteligencia artificial puede contribuir a la *protección de la infancia en entornos digitales*, complementando, pero nunca sustituyendo, la *acción humana*.
