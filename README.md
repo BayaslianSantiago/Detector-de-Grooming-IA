@@ -8,3 +8,9 @@ El proyecto combina tecnologías de:
 * Machine learning supervisado
 * Interfaz intuitiva
 ### Ofreciendo una herramienta educativa y preventiva que ayuda a concientizar sobre la seguridad en la comunicación digital.
+
+| Función                                  | Descripción                                                                                    | Resultado                     |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------- |
+| 🧠 **Nivel de riesgo (probabilidad)**    | Muestra la probabilidad de que un mensaje sea grooming con una barra de progreso y porcentaje. | Feedback más preciso.         |
+| 📂 **Análisis de conversación completa** | Permite subir archivos `.txt` o `.csv` y analiza línea por línea.                              | Reporte tabular de detección. |
+| 🧍‍♂️ **Recursos y ayuda**               | Enlaces a líneas de ayuda y guías oficiales del gobierno argentino.                            | Refuerzo educativo y ético.   |
