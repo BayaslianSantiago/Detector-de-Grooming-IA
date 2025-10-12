@@ -74,7 +74,7 @@ Ejecuta la función y guarda el vectorizador (vec) y el modelo (model) en memori
 Permite al usuario elegir si quiere analizar un solo mensaje o una conversación entera.
 Esto define el flujo de la aplicación en las siguientes secciones.
 
-## Modo 1 — Análisis de un mensaje
+# Modo 1 — Análisis de un mensaje
 
 Cuando el usuario elige “Analizar un mensaje”:
 1. Se inicializa el historial del chat con st.session_state.messages.
@@ -92,3 +92,23 @@ Esto transforma el texto, lo clasifica y obtiene la probabilidad de grooming.
 * Una barra de progreso con el nivel de riesgo.
 * Un mensaje de advertencia 🚨 o de seguridad ✅ según el resultado.
 6. Se incluyen recursos oficiales de ayuda, con enlaces a la Línea 102 y material del Ministerio.
+
+# Modo 2 — Análisis de una conversación completa
+Si el usuario elige “Analizar una conversación completa”:
+1. Puede subir un archivo .txt o .csv con los mensajes.
+2. El sistema los carga y extrae la lista de textos.
+3. Cada línea se analiza con el mismo modelo, generando un DataFrame con:
+* El mensaje,
+* La predicción (grooming / no grooming),
+* La probabilidad correspondiente.
+  
+        resultados = pd.DataFrame({
+            "Mensaje": mensajes,
+            "Predicción": predicciones,
+            "Probabilidad Grooming": [...]
+        })
+6. Se muestran los resultados en una tabla interactiva (st.dataframe) junto a estadísticas generales (cantidad de mensajes, casos detectados, barra de progreso).
+7. También se añaden enlaces a recursos de ayuda.
+🔗 **Recursos de ayuda:**
+            - [Línea 102 - Argentina](https://www.argentina.gob.ar/linea-102): atención gratuita y confidencial para niñas, niños y adolescentes.
+            - [Guía sobre Grooming del Ministerio de Seguridad](https://www.argentina.gob.ar/seguridad/grooming)
