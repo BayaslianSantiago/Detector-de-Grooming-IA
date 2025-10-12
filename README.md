@@ -17,6 +17,8 @@ El proyecto combina tecnologías de:
 ----
 # Funcionamiento del codigo
 *Importar Librerias
+Indented 4 spaces, like `<pre>` (Preformatted Text).
+
     <?php
         echo "Hello world!";
     ?>
