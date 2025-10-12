@@ -18,9 +18,9 @@ El proyecto combina tecnologías de:
 # Funcionamiento del codigo
 *Importar Librerias
 
-    <?
+
         import streamlit as st
         from sklearn.feature_extraction.text import TfidfVectorizer
         from sklearn.naive_bayes import MultinomialNB
         import pandas as pd
-    ?>
+
