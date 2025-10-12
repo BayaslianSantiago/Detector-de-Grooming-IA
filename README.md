@@ -109,6 +109,7 @@ Si el usuario elige “Analizar una conversación completa”:
         })
 6. Se muestran los resultados en una tabla interactiva (st.dataframe) junto a estadísticas generales (cantidad de mensajes, casos detectados, barra de progreso).
 7. También se añaden enlaces a recursos de ayuda.
-🔗 **Recursos de ayuda:**
+
+> "🔗 **Recursos de ayuda:**
             - [Línea 102 - Argentina](https://www.argentina.gob.ar/linea-102): atención gratuita y confidencial para niñas, niños y adolescentes.
-            - [Guía sobre Grooming del Ministerio de Seguridad](https://www.argentina.gob.ar/seguridad/grooming)
+            - [Guía sobre Grooming del Ministerio de Seguridad](https://www.argentina.gob.ar/seguridad/grooming)"
