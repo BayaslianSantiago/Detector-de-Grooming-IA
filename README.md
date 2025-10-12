@@ -113,3 +113,9 @@ Si el usuario elige “Analizar una conversación completa”:
      > "🔗 **Recursos de ayuda:**
             - [Línea 102 - Argentina](https://www.argentina.gob.ar/linea-102): atención gratuita y confidencial para niñas, niños y adolescentes.
             - [Guía sobre Grooming del Ministerio de Seguridad](https://www.argentina.gob.ar/seguridad/grooming)"
+
+8. Resultado
+El usuario puede usar el sistema de dos formas:
+* Analizar un mensaje en tiempo real tipo chat.
+* Subir una conversación entera para detectar patrones sospechosos.
+En ambos casos, el modelo usa IA y procesamiento de texto para alertar sobre riesgos de grooming.
