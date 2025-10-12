@@ -16,7 +16,7 @@ El proyecto combina tecnologías de:
 | 🧍‍♂️ **Recursos y ayuda**               | Enlaces a líneas de ayuda y guías oficiales del gobierno argentino.                            | Refuerzo educativo y ético.   |
 ----
 # Funcionamiento del codigo
-*Importar Librerias
+## Importar Librerias
 
 
         import streamlit as st
@@ -30,7 +30,7 @@ Se importan las librerías principales:
 - MultinomialNB: modelo probabilístico Naive Bayes para clasificación de texto.
 - Pandas: para manejar archivos y tablas de datos.
   
-# Configuración general de la app
+## Configuración general de la app
 
         st.set_page_config(
             page_title="Detector de Grooming con IA",
@@ -43,7 +43,7 @@ Luego, se muestra el encabezado principal y una breve descripción del proyecto:
         st.title("🛡️ Detector de Mensajes de Grooming")
         st.caption("Analizá mensajes o conversaciones completas con Inteligencia Artificial...")
 
-# Entrenamiento del modelo
+## Entrenamiento del modelo
 
         @st.cache_resource
         def entrenar_modelo():
@@ -58,13 +58,13 @@ Dentro de ella:
 - Se entrena un modelo Naive Bayes Multinomial, ideal para clasificación de texto.
 Finalmente, devuelve el vectorizador y el modelo ya entrenados.
 
-#Carga del modelo
+## Carga del modelo
 
         vec, model = entrenar_modelo()
 
 Ejecuta la función y guarda el vectorizador (vec) y el modelo (model) en memoria para que estén disponibles en toda la app.
 
-#  Selección del modo de análisis
+## Selección del modo de análisis
 
         opcion = st.radio(
             "Seleccioná el modo de análisis:",
@@ -74,4 +74,16 @@ Ejecuta la función y guarda el vectorizador (vec) y el modelo (model) en memori
 Permite al usuario elegir si quiere analizar un solo mensaje o una conversación entera.
 Esto define el flujo de la aplicación en las siguientes secciones.
 
-# Modo 1 — Análisis de un mensaje
+## Modo 1 — Análisis de un mensaje
+
+Cuando el usuario elige “Analizar un mensaje”:
+1. Se inicializa el historial del chat con st.session_state.messages.
+2. Se muestran los mensajes previos con st.chat_message().
+3. El usuario escribe un texto en el cuadro de entrada st.chat_input().
+4. El mensaje se procesa:
+   
+        X_input = vec.transform([prompt])
+        prediccion = model.predict(X_input)[0]
+        probas = model.predict_proba(X_input)[0]
+
+> "Esto transforma el texto, lo clasifica y obtiene la probabilidad de grooming."
