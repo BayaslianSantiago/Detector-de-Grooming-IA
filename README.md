@@ -121,8 +121,8 @@ El usuario puede usar el sistema de dos formas:
 En ambos casos, el modelo usa IA y procesamiento de texto para alertar sobre riesgos de grooming.
 
 # 🧠 Estructura del dataset
-1. 🟥 Mensajes de tipo “grooming”
-## Ejemplos que imitan comportamientos sospechosos:
+## 1. 🟥 Mensajes de tipo “grooming”
+### Ejemplos que imitan comportamientos sospechosos:
 * Piden fotos privadas o personales.
 * Intentan aislar a la víctima (“no le digas a nadie”).
 * Buscan establecer confianza o secreto.
