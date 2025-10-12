@@ -7,4 +7,4 @@ El proyecto combina tecnologías de:
 * NLP
 * Machine learning supervisado
 * Interfaz intuitiva
-###Ofreciendo una herramienta educativa y preventiva que ayuda a concientizar sobre la seguridad en la comunicación digital.
+### Ofreciendo una herramienta educativa y preventiva que ayuda a concientizar sobre la seguridad en la comunicación digital.
