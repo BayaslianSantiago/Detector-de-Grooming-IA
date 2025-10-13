@@ -1,19 +1,27 @@
 import streamlit as st
-from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
+import pandas as pd
 
-# --- Sección de Entrenamiento del Modelo ---
-# Usamos un decorador de cache de Streamlit para que el modelo
-# se entrene solo una vez y no cada vez que un usuario envía un mensaje.
+# ----------------------------- CONFIGURACIÓN GENERAL -----------------------------
+
+st.set_page_config(
+    page_title="Detector de Grooming con IA",
+    page_icon="🛡️",
+    layout="centered"
+)
+
+st.title("🛡️ Detector de Mensajes de Grooming")
+st.caption("Analizá mensajes o conversaciones completas con Inteligencia Artificial para detectar posibles riesgos de grooming.")
+
+# ----------------------------- FUNCIÓN DE ENTRENAMIENTO DEL MODELO -----------------------------
 
 @st.cache_resource
 def entrenar_modelo():
     """
-    Entrena el modelo de clasificación de texto.
-    Se ejecuta solo una vez gracias al cache de Streamlit.
+    Entrena un modelo Naive Bayes usando TF-IDF y devuelve el vectorizador y el modelo.
     """
-    # Dataset de mensajes y etiquetas
-    x_textos = [
+    mensajes = [
         "¿Cuántos años tenés? No le digas a nadie que hablamos",
         "Hola, ¿cómo estás? ¿Querés jugar algo online?",
         "Sos muy linda, no le muestres esto a tus papás.",
@@ -36,65 +44,118 @@ def entrenar_modelo():
         "¿Querés que estudiemos juntos para el parcial?"
     ]
 
-    y_etiquetas = [
+    etiquetas = [
         "grooming", "no grooming", "grooming", "no grooming", "grooming",
         "no grooming", "grooming", "no grooming", "grooming", "no grooming",
         "grooming", "no grooming", "grooming", "no grooming", "grooming",
         "no grooming", "grooming", "no grooming", "grooming", "no grooming"
     ]
 
-    # Vectorización y entrenamiento
-    # Nota: Para la app final, entrenamos con TODOS los datos.
-    # El train_test_split es para la fase de evaluación, no para el producto final.
-    vectorizer = CountVectorizer()
-    x_vectorizado = vectorizer.fit_transform(x_textos)
-    
-    model = MultinomialNB()
-    model.fit(x_vectorizado, y_etiquetas)
-    
-    # La función devuelve el vectorizador y el modelo ya entrenados
-    return vectorizer, model
+    vectorizador = TfidfVectorizer()
+    X = vectorizador.fit_transform(mensajes)
 
-# --- Carga del Modelo Entrenado ---
-# Llamamos a la función para obtener nuestros objetos listos para usar.
+    modelo = MultinomialNB()
+    modelo.fit(X, etiquetas)
+
+    return vectorizador, modelo
+
+# ----------------------------- CARGA DEL MODELO ENTRENADO -----------------------------
+
 vec, model = entrenar_modelo()
 
-# --- Interfaz de la Aplicación Streamlit ---
+# ----------------------------- OPCIONES DE ANÁLISIS -----------------------------
 
+opcion = st.radio(
+    "Seleccioná el modo de análisis:",
+    ["💬 Analizar un mensaje", "📂 Analizar una conversación completa"]
+)
 
-st.title("🛡️ Detector de Mensajes de Grooming")
-st.caption("Una herramienta de IA para analizar mensajes y detectar posibles riesgos de grooming.")
+# ----------------------------- MODO 1: ANÁLISIS DE UN MENSAJE -----------------------------
 
-# Inicializar el historial del chat en el estado de la sesión
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+if opcion == "💬 Analizar un mensaje":
+    if "messages" not in st.session_state:
+        st.session_state.messages = []
 
-# Mostrar mensajes previos del historial en cada recarga de la app
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+    # Mostrar historial del chat
+    for msg in st.session_state.messages:
+        with st.chat_message(msg["role"]):
+            st.markdown(msg["content"])
 
-# Usar st.chat_input para recibir la entrada del usuario
-if prompt := st.chat_input("Escribe un mensaje para analizar..."):
-    # 1. Mostrar el mensaje del usuario en la interfaz
-    st.chat_message("user").markdown(prompt)
-    # 2. Añadir el mensaje del usuario al historial
-    st.session_state.messages.append({"role": "user", "content": prompt})
+    # Entrada del usuario
+    if prompt := st.chat_input("Escribí un mensaje para analizar..."):
+        st.chat_message("user").markdown(prompt)
+        st.session_state.messages.append({"role": "user", "content": prompt})
 
-    # 3. Realizar la predicción
-    mensaje_vectorizado = vec.transform([prompt])
-    prediccion = model.predict(mensaje_vectorizado)[0]
-    
-    # 4. Generar y mostrar la respuesta del asistente (con la alerta)
-    with st.chat_message("assistant"):
-        if prediccion == "grooming":
-            # Si es grooming, muestra una alerta de advertencia
-            st.warning("⚠️ **¡Alerta!** Este mensaje muestra características que podrían ser consideradas como grooming. Ten cuidado.", icon="🚨")
-            response_content = "⚠️ **¡Alerta!** Este mensaje muestra características que podrían ser consideradas como grooming. Ten cuidado."
+        # Vectorizar y predecir
+        X_input = vec.transform([prompt])
+        prediccion = model.predict(X_input)[0]
+        probas = model.predict_proba(X_input)[0]
+        grooming_prob = probas[list(model.classes_).index("grooming")]
+
+        with st.chat_message("assistant"):
+            st.markdown("### Resultado del análisis")
+            st.progress(float(grooming_prob))
+            st.write(f"**Probabilidad de grooming:** {grooming_prob*100:.1f}%")
+
+            if prediccion == "grooming":
+                st.warning("🚨 Este mensaje presenta características asociadas al grooming.", icon="⚠️")
+                respuesta = "🚨 Este mensaje presenta características asociadas al grooming."
+            else:
+                st.success("✅ El mensaje parece seguro. No se detectaron indicios de grooming.", icon="👍")
+                respuesta = "✅ El mensaje parece seguro."
+
+            # Recursos útiles
+            st.markdown("""
+                ---
+                🔗 **Recursos de ayuda:**
+                - [Línea 102 - Argentina](https://www.argentina.gob.ar/linea-102): atención gratuita y confidencial para niñas, niños y adolescentes.
+                - [Guía sobre Grooming del Ministerio de Seguridad](https://www.argentina.gob.ar/seguridad/grooming)
+            """)
+
+        st.session_state.messages.append({"role": "assistant", "content": respuesta})
+
+# ----------------------------- MODO 2: ANÁLISIS DE CONVERSACIÓN COMPLETA -----------------------------
+
+elif opcion == "📂 Analizar una conversación completa":
+    st.info("Podés subir un archivo `.txt` o `.csv` con los mensajes. El sistema analizará línea por línea.", icon="💡")
+    archivo = st.file_uploader("Subí una conversación", type=["txt", "csv"])
+
+    if archivo:
+        # Cargar y preparar los datos
+        if archivo.name.endswith(".csv"):
+            df = pd.read_csv(archivo)
+            if "mensaje" not in df.columns:
+                st.error("El archivo CSV debe tener una columna llamada 'mensaje'.")
+            else:
+                mensajes = df["mensaje"].astype(str).tolist()
         else:
-            # Si no es grooming, muestra un mensaje informativo
-            st.info("✅ El mensaje parece seguro. No se detectaron indicios de grooming.", icon="👍")
-            response_content = "✅ El mensaje parece seguro. No se detectaron indicios de grooming."
+            mensajes = archivo.read().decode("utf-8").splitlines()
 
-    # 5. Añadir la respuesta del asistente al historial
-    st.session_state.messages.append({"role": "assistant", "content": response_content})
+        if mensajes:
+            X_input = vec.transform(mensajes)
+            predicciones = model.predict(X_input)
+            probas = model.predict_proba(X_input)
+
+            resultados = pd.DataFrame({
+                "Mensaje": mensajes,
+                "Predicción": predicciones,
+                "Probabilidad Grooming": [p[list(model.classes_).index("grooming")] for p in probas]
+            })
+
+            st.subheader("📊 Resultados del análisis")
+            st.dataframe(resultados, use_container_width=True)
+
+            # Conteo general
+            total = len(resultados)
+            grooming_count = sum(resultados["Predicción"] == "grooming")
+            st.write(f"**Mensajes analizados:** {total}")
+            st.write(f"**Posibles grooming detectados:** {grooming_count}")
+
+            st.progress(grooming_count / total)
+
+            st.markdown("""
+                ---
+                🔗 **Recursos de ayuda:**
+                - [Línea 102 - Argentina](https://www.argentina.gob.ar/linea-102)
+                - [Campaña nacional contra el grooming](https://www.argentina.gob.ar/seguridad/grooming)
+            """)
